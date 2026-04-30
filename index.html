@@ -1,0 +1,204 @@
+<!DOCTYPE html
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rádio Retrô</title>
+    <style>
+        :root {
+            --wood: #5d4037;
+            --panel: #d7ccc8;
+            --dial: #ffeb3b;
+        }
+
+        body {
+            background-color: #263238;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* Gabinete do Rádio */
+        .radio-case {
+            background-color: var(--wood);
+            width: 90%;
+            max-width: 350px;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 0 #3e2723, 20px 20px 30px rgba(0,0,0,0.5);
+            border: 4px solid #3e2723;
+        }
+
+        /* Grelha do Alto-falante */
+        .speaker-grill {
+            background: radial-gradient(circle, #222 1px, transparent 1px);
+            background-size: 4px 4px;
+            height: 80px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 3px solid #3e2723;
+        }
+
+        /* Painel de Sintonia */
+        .tuner-panel {
+            background-color: #212121;
+            height: 60px;
+            border: 4px solid #8d6e63;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .frequency-line {
+            color: var(--dial);
+            font-size: 12px;
+            white-space: nowrap;
+            width: 100%;
+            text-align: center;
+            letter-spacing: 5px;
+            opacity: 0.7;
+        }
+
+        /* Ponteiro de Sintonia */
+        .needle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 3px;
+            height: 100%;
+            background-color: #f44336;
+            box-shadow: 0 0 10px #f44336;
+            transition: left 0.3s ease;
+            z-index: 5;
+        }
+
+        /* Controles */
+        .controls {
+            background-color: var(--panel);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border: 2px solid #a1887f;
+        }
+
+        .knob {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(145deg, #eee, #bbb);
+            border-radius: 50%;
+            border: 3px solid #795548;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+            font-weight: bold;
+            box-shadow: 0 4px 0 #795548;
+        }
+
+        .knob:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #795548;
+        }
+
+        .status-light {
+            width: 12px;
+            height: 12px;
+            background-color: #b71c1c;
+            border-radius: 50%;
+            border: 2px solid #333;
+        }
+
+        .on .status-light {
+            background-color: #00ff00;
+            box-shadow: 0 0 10px #00ff00;
+        }
+
+        .frequency-display {
+            text-align: center;
+            color: white;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="radio-case" id="radio">
+    <div class="speaker-grill"></div>
+
+    <div class="tuner-panel">
+        <div class="needle" id="needle"></div>
+        <div class="frequency-line">
+            540 600 700 850 1000 1200 1400 1600 AM<br>
+            88 92 96 100 104 108 FM
+        </div>
+    </div>
+
+    <div class="controls">
+        <div class="knob" onclick="togglePower()">OFF</div>
+        <div class="status-light"></div>
+        <div class="knob" onclick="tune()">SCAN</div>
+    </div>
+
+    <div class="frequency-display">
+        STATUS: <span id="status">DESLIGADO</span><br>
+        <span id="freq">--- MHz</span>
+    </div>
+</div>
+
+<script>
+    let isOn = false;
+    let freq = 88.0;
+
+    function togglePower() {
+        isOn = !isOn;
+        const radio = document.getElementById('radio');
+        const statusText = document.getElementById('status');
+        const knob = event.currentTarget;
+
+        if (isOn) {
+            radio.classList.add('on');
+            statusText.innerText = "LIGADO";
+            knob.innerText = "ON";
+            updateFreqDisplay();
+        } else {
+            radio.classList.remove('on');
+            statusText.innerText = "DESLIGADO";
+            knob.innerText = "OFF";
+            document.getElementById('freq').innerText = "--- MHz";
+            document.getElementById('needle').style.left = "50%";
+        }
+    }
+
+    function tune() {
+        if (!isOn) return;
+        
+        // Simula uma busca de frequência aleatória
+        freq = (Math.random() * (108.0 - 88.0) + 88.0).toFixed(1);
+        updateFreqDisplay();
+        
+        // Move o ponteiro visualmente
+        const pos = Math.random() * 90 + 5;
+        document.getElementById('needle').style.left = pos + "%";
+    }
+
+    function updateFreqDisplay() {
+        document.getElementById('freq').innerText = freq + " MHz";
+    }
+</script>
+
+</body>
+</html>
+
+
+
